@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdaptiveTask - AI-Powered Adaptive Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Adaptive Header -->
+        <header id="app-header" class="header">
+            <div class="header-left">
+                <h1>AdaptiveTask</h1>
+                <span class="tagline">AI-Powered Task Manager</span>
+            </div>
+            <div class="header-right">
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                    <span id="theme-icon">&#9790;</span>
+                </button>
+                <button id="analytics-toggle" class="icon-btn" title="View Adaptation Analytics">
+                    &#9881;
+                </button>
+            </div>
+        </header>
+
+        <!-- Greeting Banner - Adapts based on time of day and user behavior -->
+        <section id="greeting-banner" class="greeting-banner">
+            <p id="greeting-text"></p>
+            <p id="suggestion-text" class="suggestion"></p>
+        </section>
+
+        <!-- Task Input Section -->
+        <section class="task-input-section">
+            <div class="input-row">
+                <input type="text" id="task-input" placeholder="Add a new task..." autocomplete="off">
+                <select id="task-priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <select id="task-category">
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="study">Study</option>
+                    <option value="health">Health</option>
+                </select>
+                <button id="add-task-btn" class="primary-btn">Add Task</button>
+            </div>
+            <!-- AI-suggested categories appear here -->
+            <div id="ai-suggestions" class="ai-suggestions hidden"></div>
+        </section>
+
+        <!-- Adaptive Layout: switches between list/grid/kanban based on user preference -->
+        <section class="controls-bar">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <div class="layout-group">
+                <button class="layout-btn" data-layout="list" title="List View">&#9776;</button>
+                <button class="layout-btn active" data-layout="grid" title="Grid View">&#9638;</button>
+                <button class="layout-btn" data-layout="kanban" title="Kanban View">&#9707;</button>
+            </div>
+            <div class="sort-group">
+                <select id="sort-select">
+                    <option value="created">Date Added</option>
+                    <option value="priority">Priority</option>
+                    <option value="category">Category</option>
+                    <option value="ai-recommended">AI Recommended</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Task Display Area -->
+        <main id="task-container" class="task-container grid-layout">
+            <!-- Tasks are dynamically rendered here -->
+        </main>
+
+        <!-- Adaptive Productivity Insights Panel -->
+        <aside id="insights-panel" class="insights-panel hidden">
+            <h2>Adaptation Analytics</h2>
+            <div id="user-profile-display" class="profile-section">
+                <h3>Your User Profile</h3>
+                <div id="profile-data"></div>
+            </div>
+            <div id="adaptation-log" class="log-section">
+                <h3>Adaptation Log</h3>
+                <ul id="log-list"></ul>
+            </div>
+            <div class="actions-section">
+                <button id="reset-profile" class="secondary-btn">Reset Profile</button>
+                <button id="close-panel" class="secondary-btn">Close</button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="user-model.js"></script>
+    <script src="adaptation-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
